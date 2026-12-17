@@ -1,0 +1,33 @@
+{
+	"node": "@emailit/n8n-nodes-emailit.emailitTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Marketing & Content", "Sales"],
+	"subcategories": {
+		"Communication": ["Email"],
+		"Marketing & Content": ["Email Marketing", "Marketing Automation"]
+	},
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://emailit.com/docs/api-reference/authentication/"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://emailit.com/docs/webhooks/"
+			}
+		]
+	},
+	"alias": [
+		"email webhook",
+		"inbound email",
+		"bounce",
+		"open",
+		"click",
+		"subscriber",
+		"form submitted",
+		"abandoned cart",
+		"order placed"
+	]
+}

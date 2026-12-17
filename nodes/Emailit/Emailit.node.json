@@ -1,0 +1,34 @@
+{
+	"node": "@emailit/n8n-nodes-emailit.emailit",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Marketing & Content", "Sales"],
+	"subcategories": {
+		"Communication": ["Email"],
+		"Marketing & Content": ["Email Marketing", "Marketing Automation"]
+	},
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://emailit.com/docs/api-reference/authentication/"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://emailit.com/docs/api-reference/"
+			}
+		]
+	},
+	"alias": [
+		"email",
+		"transactional",
+		"smtp",
+		"newsletter",
+		"campaign",
+		"email verification",
+		"marketing automation",
+		"audience",
+		"contacts",
+		"mjml"
+	]
+}

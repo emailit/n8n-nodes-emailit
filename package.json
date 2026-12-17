@@ -1,0 +1,70 @@
+{
+  "name": "@emailit/n8n-nodes-emailit",
+  "version": "2.0.0",
+  "description": "Official n8n community nodes for Emailit — send transactional emails, manage contacts, audiences, campaigns, automations, segments, eCommerce, forms, templates, suppressions, domains, webhooks, custom events, and verify email addresses.",
+  "keywords": [
+    "n8n-community-node-package",
+    "emailit",
+    "email",
+    "transactional-email",
+    "email-marketing",
+    "email-verification",
+    "marketing-automation",
+    "webhooks"
+  ],
+  "license": "MIT",
+  "homepage": "https://emailit.com",
+  "author": {
+    "name": "Emailit",
+    "email": "support@emailit.com",
+    "url": "https://emailit.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/emailit/n8n-nodes-emailit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/emailit/n8n-nodes-emailit/issues"
+  },
+  "main": "index.js",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm run lint && npm test"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/EmailitApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Emailit/Emailit.node.js",
+      "dist/nodes/Emailit/EmailitTrigger.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.5.5",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.39.0",
+    "n8n-workflow": "^3.5.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
