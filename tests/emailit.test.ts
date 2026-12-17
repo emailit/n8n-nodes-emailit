@@ -480,8 +480,7 @@ describe('EmailitTrigger node', () => {
 				const map: Record<string, unknown> = {
 					allEvents: false,
 					events: ['email.delivered', 'email.bounced'],
-					extraEvents: 'c:order.completed',
-					options: { audienceId: 'aud_1', namePrefix: 'n8n' },
+					options: { audienceId: 'aud_1', extraEvents: 'c:order.completed', namePrefix: 'n8n' },
 				};
 				return name in map ? map[name] : fallback;
 			},

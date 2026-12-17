@@ -90,6 +90,7 @@ export class EmailitTrigger implements INodeType {
 				displayName: 'All System Events',
 				name: 'allEvents',
 				type: 'boolean',
+				required: true,
 				default: false,
 				description:
 					'Whether to subscribe to every Emailit system event (except opt-in site tracking events product.viewed and cart.updated)',
@@ -106,14 +107,6 @@ export class EmailitTrigger implements INodeType {
 						allEvents: [false],
 					},
 				},
-			},
-			{
-				displayName: 'Custom or Workspace Events',
-				name: 'extraEvents',
-				type: 'string',
-				default: '',
-				placeholder: 'w:trial_started, c:order.completed, w:*, c:*',
-				description: 'Optional comma-separated workspace events (w:&lt;name&gt; or w:*), custom events (c:&lt;name&gt; or c:*), or opt-in site events (product.viewed, cart.updated)',
 			},
 			{
 				displayName: 'Options',
@@ -136,6 +129,14 @@ export class EmailitTrigger implements INodeType {
 						type: 'json',
 						default: '{}',
 						description: 'Optional Emailit webhook filter object: {"match":"all","rules":[{"field":"to","operator":"ends_with","value":"@acme.com"}]}',
+					},
+					{
+						displayName: 'Custom or Workspace Events',
+						name: 'extraEvents',
+						type: 'string',
+						default: '',
+						placeholder: 'w:trial_started, c:order.completed, w:*, c:*',
+						description: 'Optional comma-separated workspace events (w:&lt;name&gt; or w:*), custom events (c:&lt;name&gt; or c:*), or opt-in site events (product.viewed, cart.updated)',
 					},
 					{
 						displayName: 'Form ID Filter',
@@ -236,7 +237,8 @@ export class EmailitTrigger implements INodeType {
 				const selectedEvents = allEvents
 					? []
 					: ((this.getNodeParameter('events', []) as string[]) || []);
-				const extraEvents = parseCommaList(this.getNodeParameter('extraEvents', '') as string);
+				const options = this.getNodeParameter('options', {}) as IDataObject;
+				const extraEvents = parseCommaList((options.extraEvents as string | undefined) ?? '');
 				const events = [...new Set([...selectedEvents, ...extraEvents])];
 
 				if (!allEvents && events.length === 0) {
@@ -246,7 +248,6 @@ export class EmailitTrigger implements INodeType {
 					);
 				}
 
-				const options = this.getNodeParameter('options', {}) as IDataObject;
 				const prefix = String(options.namePrefix || 'n8n').trim() || 'n8n';
 				const suffix = randomBytes(4).toString('hex');
 				const label = allEvents ? 'all_events' : events.slice(0, 2).join(',');

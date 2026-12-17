@@ -132,7 +132,7 @@ export async function emailitApiRequest(
 		json: true,
 		headers: {
 			Accept: 'application/json',
-			'User-Agent': '@emailit/n8n-nodes-emailit/2.0.0',
+			'User-Agent': '@emailit/n8n-nodes-emailit/2.0.1',
 			...(options.headers || {}),
 		},
 	};

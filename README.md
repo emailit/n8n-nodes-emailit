@@ -57,6 +57,73 @@ Automatically registers and cleans up an Emailit webhook when you activate/deact
 - Verifies **`X-Emailit-Signature`** and **`X-Emailit-Timestamp`** (HMAC-SHA256 with constant-time comparison and configurable replay tolerance).
 - Automatically unwraps Emailit's batched JSON array webhook deliveries into individual workflow items.
 
+## Usage Examples
+
+### Example 1: Send a transactional email (`Email → Send`)
+
+1. Add an **Emailit** node to your workflow and connect your **Emailit API** credential.
+2. Configure the parameters:
+   - **Resource**: `Email`
+   - **Operation**: `Send`
+   - **From**: `Acme <hello@mail.acme.com>`
+   - **To**: `ada@example.com`
+   - **Subject**: `Your invoice #1042 is ready`
+   - **HTML Body**: `<p>Hi Ada, your invoice is ready in your dashboard.</p>`
+   - **Additional Fields** (optional):
+     - **Idempotency Key**: `invoice-1042`
+     - **Metadata (JSON)**: `{"invoice_id":"1042","plan":"pro"}`
+     - **Track Opens**: `true`, **Track Clicks**: `true`
+3. Sample output returned by the node:
+
+```json
+{
+  "object": "email",
+  "id": "em_01JXYZ9ABCD1234567890",
+  "token": "tok_01JXYZ9ABCD1234567890",
+  "message_id": "<01JXYZ9ABCD1234567890@mail.acme.com>",
+  "from": "Acme <hello@mail.acme.com>",
+  "to": ["ada@example.com"],
+  "subject": "Your invoice #1042 is ready",
+  "status": "accepted",
+  "created_at": 1768473000
+}
+```
+
+### Example 2: React to email delivery or bounce events (`Emailit Trigger`)
+
+1. Add an **Emailit Trigger** node as the first step of a workflow.
+2. Configure the parameters:
+   - **All System Events**: `false`
+   - **Events**: `Email Delivered` (`email.delivered`), `Email Bounced` (`email.bounced`)
+   - **Options** (optional):
+     - **Custom or Workspace Events**: `c:order.completed`
+     - **Verify Webhook Signature**: `true`
+3. Activate the workflow. Emailit automatically registers the webhook and unwraps batched deliveries into individual workflow items. Sample trigger payload:
+
+```json
+{
+  "event_id": "evt_01JXYZ9ABCD1234567890",
+  "type": "email.bounced",
+  "data": {
+    "object": {
+      "id": "em_01JXYZ9ABCD1234567890",
+      "from": "Acme <hello@mail.acme.com>",
+      "to": ["invalid@example.com"],
+      "subject": "Your invoice #1042 is ready",
+      "status": "bounced",
+      "bounce_reason": "550 5.1.1 User unknown"
+    }
+  }
+}
+```
+
+### Example 3: Use Emailit as an AI Agent tool
+
+1. Add an **AI Agent** node with your chat model (for example, Anthropic or OpenAI).
+2. Click the **Tool** (`+`) handle on the AI Agent and select **Emailit Tool**.
+3. Choose **Resource**: `Email Verification` and **Operation**: `Verify Email` (or **Resource**: `Audience`, **Operation**: `Get Many`).
+4. Prompt the agent (e.g., *"Verify support@emailit.com with Emailit and summarize the risk and score"*). The agent invokes the Emailit tool and returns the structured verification summary.
+
 ## Development
 
 ```bash

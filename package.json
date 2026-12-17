@@ -1,6 +1,6 @@
 {
   "name": "@emailit/n8n-nodes-emailit",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Official n8n community nodes for Emailit — send transactional emails, manage contacts, audiences, campaigns, automations, segments, eCommerce, forms, templates, suppressions, domains, webhooks, custom events, and verify email addresses.",
   "keywords": [
     "n8n-community-node-package",
@@ -60,7 +60,7 @@
     "n8n-workflow": "*"
   },
   "devDependencies": {
-    "@n8n/node-cli": "^1.5.5",
+    "@n8n/node-cli": "^1.6.4",
     "@types/node": "^24.0.0",
     "eslint": "^9.39.0",
     "n8n-workflow": "^3.5.3",
